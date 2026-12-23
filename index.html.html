@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Миний санхүү — Personal Finance</title>
+<style>
+:root{--bg:#090d17;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#8b9ab0;--text:#edf3fb;--green:#43d6a0;--red:#ff7185;--blue:#7aa7ff;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#172849 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1200px;margin:auto;padding:24px 24px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#54dfad,#3679d9);display:grid;place-items:center;color:#07121c;font-weight:900;font-size:22px}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#101827;color:#c4d0e0;border-radius:999px;padding:9px 13px;font-size:13px}.primary{background:var(--green);color:#071810;font-weight:750;border-radius:12px;padding:11px 16px}.primary:hover{filter:brightness(1.08)}.intro{margin:0 0 20px}.intro h2{font-size:27px;margin:0 0 4px;letter-spacing:-.7px}.intro p{margin:0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:linear-gradient(145deg,rgba(21,31,48,.96),rgba(14,21,34,.96));border:1px solid var(--line);border-radius:18px}.card{padding:18px}.cardtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.icon{width:34px;height:34px;border-radius:11px;background:#202d42;display:grid;place-items:center;font-size:17px}.amount{font-size:27px;font-weight:760;letter-spacing:-.7px;margin:13px 0 3px}.sub{color:var(--muted);font-size:12px}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.content{display:grid;grid-template-columns:1.35fr .85fr;gap:15px;margin-top:16px}.panel{padding:19px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h3{font-size:15px;margin:0}.panelhead span{font-size:12px;color:var(--muted)}.chart{height:220px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.donutwrap{display:flex;align-items:center;gap:20px;min-height:190px}.donut{width:148px;height:148px;flex:0 0 148px;border-radius:50%;background:conic-gradient(var(--blue) 0 35%,var(--gold) 35% 57%,var(--green) 57% 75%,#718096 75% 100%);position:relative}.donut:after{content:"";position:absolute;inset:22px;border-radius:50%;background:#121c2b}.donutcenter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;font-weight:750}.donutcenter small{font-size:10px;color:var(--muted);font-weight:500}.categories{display:grid;gap:10px;flex:1}.catrow{display:flex;justify-content:space-between;font-size:12px;gap:8px}.catrow span:first-child{color:#bac7d8}.transactions{margin-top:16px}.filters{display:flex;gap:8px;align-items:center}.filters select{background:#0e1725;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:9px;font-size:12px}.table{width:100%;border-collapse:collapse}.table th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;padding:10px 8px;border-bottom:1px solid var(--line)}.table td{padding:12px 8px;border-bottom:1px solid rgba(37,50,71,.65);font-size:13px}.table tr:last-child td{border-bottom:0}.tag{font-size:11px;color:#b9c7d8;background:#202c3e;padding:4px 8px;border-radius:7px}.delete{background:transparent;color:#74839a;font-size:17px}.delete:hover{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:30px 8px}.modal{display:none;position:fixed;inset:0;background:#030712c9;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.dialog{width:min(440px,100%);background:#121c2b;border:1px solid #31415a;border-radius:20px;padding:22px;box-shadow:0 25px 90px #0009}.dialog h3{margin:0 0 16px}.formgrid{display:grid;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:11px 12px;background:#0a1220;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.typebtn{padding:10px;border-radius:10px;background:#0a1220;color:#9aabc0;border:1px solid var(--line)}.typebtn.active.income{border-color:var(--green);color:var(--green);background:#10251f}.typebtn.active.expense{border-color:var(--red);color:var(--red);background:#2a1821}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.secondary{background:#263348;color:#d5e0ef;border-radius:10px;padding:10px 14px}.note{color:var(--muted);font-size:11px;margin-top:14px}.mobilehide{display:table-cell}
+@media(max-width:760px){.app{padding:18px 14px 40px}.top{align-items:flex-start}.topright .pill{display:none}.intro h2{font-size:23px}.cards{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}.amount{font-size:23px}.content{grid-template-columns:1fr}.panel{padding:15px}.donutwrap{justify-content:center}.transactions .panelhead{align-items:flex-start;gap:10px;flex-direction:column}.table th:nth-child(3),.table td:nth-child(3){display:none}.table td{padding:11px 5px}.table th{padding:9px 5px}.mobilehide{display:none}}
+@media(min-width:761px){.app{padding-top:30px}}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">₮</div><div><h1>Миний санхүү</h1><small>Хувийн санхүүгийн хяналт</small></div></div><div class="topright"><span class="pill">₮ MNT · Монгол төгрөг</span><button class="secondary" id="exportCsv">↓ Excel/CSV</button><button class="primary" id="addTop">＋ Бүртгэл нэмэх</button></div></header>
+<section class="intro"><h2>Сайн байна уу 👋</h2><p>Өөрийн мөнгөний урсгалыг нэг дороос хянаарай.</p></section>
+<section class="cards">
+ <div class="card"><div class="cardtop">Нийт орлого <span class="icon green">↗</span></div><div class="amount green" id="incomeTotal">₮0</div><div class="sub">Бүртгэсэн бүх орлого</div></div>
+ <div class="card"><div class="cardtop">Нийт зарлага <span class="icon red">↘</span></div><div class="amount red" id="expenseTotal">₮0</div><div class="sub">Бүртгэсэн бүх зарлага</div></div>
+ <div class="card"><div class="cardtop">Одоогийн үлдэгдэл <span class="icon blue">◈</span></div><div class="amount" id="balanceTotal">₮0</div><div class="sub">Орлого − зарлага</div></div>
+</section>
+<section class="content">
+ <div class="panel"><div class="panelhead"><h3>Мөнгөн урсгал</h3><span>Сүүлийн 6 сар</span></div><div class="chart"><svg id="flowChart" viewBox="0 0 640 220" preserveAspectRatio="none" aria-label="Орлого зарлагын график"></svg></div><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Орлого</span><span><i class="dot" style="background:var(--red)"></i>Зарлага</span></div></div>
+ <div class="panel"><div class="panelhead"><h3>Зарлагын ангилал</h3><span>Нийт зарлага</span></div><div class="donutwrap"><div class="donut" id="donut"><div class="donutcenter"><span id="donutTotal">₮0</span><small>ЗАРЛАГА</small></div></div><div class="categories" id="categories"></div></div></div>
+</section>
+<section class="content" style="margin-top:16px">
+ <div class="panel"><div class="panelhead"><h3>Сарын тайлан</h3><select id="reportMonth" style="background:#0e1725;border:1px solid var(--line);color:var(--text);padding:8px;border-radius:9px"></select></div>
+ <div class="cards" style="grid-template-columns:repeat(2,1fr);gap:9px">
+  <div class="card" style="padding:12px"><div class="sub">Сарын орлого</div><b class="green" id="monthIncome">₮0</b></div>
+  <div class="card" style="padding:12px"><div class="sub">Сарын зарлага</div><b class="red" id="monthExpense">₮0</b></div>
+ </div><p class="sub" id="monthNet" style="margin:12px 0 0">Сарын цэвэр үлдэгдэл: ₮0</p></div>
+ <div class="panel"><div class="panelhead"><h3>Хуримтлалын зорилго</h3><span>Төхөөрөмжид хадгална</span></div>
+  <div class="field"><label>Зорилгын нэр</label><input id="goalName" placeholder="Жишээ: Аялал"></div>
+  <div class="field" style="margin-top:10px"><label>Зорилтот дүн (₮)</label><input id="goalAmount" type="number" min="0" placeholder="5000000"></div>
+  <div class="field" style="margin-top:10px"><label>Одоогийн хуримтлал (₮)</label><input id="goalSaved" type="number" min="0" placeholder="0"></div>
+  <div style="height:8px;background:#263348;border-radius:20px;margin-top:13px;overflow:hidden"><div id="goalBar" style="height:100%;width:0;background:var(--green);border-radius:20px"></div></div>
+  <div class="sub" id="goalProgress" style="margin-top:7px">Зорилгоо тохируулаарай.</div>
+  <button class="secondary" id="saveGoal" style="margin-top:10px;width:100%">Зорилго хадгалах</button>
+ </div>
+</section>
+<section class="transactions panel"><div class="panelhead"><h3>Сүүлийн гүйлгээнүүд</h3><div class="filters"><select id="filter"><option value="all">Бүгд</option><option value="income">Орлого</option><option value="expense">Зарлага</option></select><select id="monthFilter"><option value="all">Бүх хугацаа</option></select></div></div>
+<div style="overflow-x:auto"><table class="table"><thead><tr><th>Тайлбар</th><th>Ангилал</th><th>Огноо</th><th>Дүн</th><th>Үйлдэл</th></tr></thead><tbody id="transactions"></tbody></table></div><div class="note">Мэдээлэл энэ төхөөрөмжийн браузерт хадгалагдана. Нөөц файл татаж авч хадгалаарай. Бусад төхөөрөмжтэй автоматаар синк хийхгүй.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="secondary" id="backup">Нөөц файл татах</button><label class="secondary" style="cursor:pointer">Нөөц сэргээх<input id="restore" type="file" accept="application/json" style="display:none"></label></div></section>
+</div>
+<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">Шинэ гүйлгээ</h3><form id="entryForm" class="formgrid">
+<div class="types"><button type="button" class="typebtn active income" data-type="income">＋ Орлого</button><button type="button" class="typebtn expense" data-type="expense">－ Зарлага</button></div>
+<div class="field"><label>Дүн (₮)</label><input id="amount" type="number" min="1" step="1" placeholder="Жишээ: 150000" required></div>
+<div class="field"><label>Тайлбар</label><input id="description" maxlength="70" placeholder="Цалин, хүнс, унаа..." required></div>
+<div class="field"><label>Ангилал</label><select id="category"></select></div>
+<div class="field"><label>Огноо</label><input id="date" type="date" required></div>
+<div class="actions"><button type="button" class="secondary" id="cancel">Болих</button><button class="primary" type="submit">Хадгалах</button></div>
+</form></div></div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>'₮'+Math.round(n).toLocaleString('en-US'), today=()=>new Date().toISOString().slice(0,10);
+const cats={income:['Цалин','Бизнесийн орлого','Бэлэг','Бусад орлого'],expense:['Хоол хүнс','Тээвэр','Орон байр','Худалдан авалт','Эрүүл мэнд','Боловсрол','Үзвэр үйлчилгээ','Төлбөр','Бусад зарлага']};
+let type='income',items=[],editingId=null;
+try{items=JSON.parse(localStorage.getItem('miniFinanceEntries')||'[]')}catch(e){items=[]}
+const palette=['#7aa7ff','#f4c66a','#43d6a0','#a78bfa','#ff8b9a','#55c7d8','#9aa9bd','#e5a46b'];
+function save(){localStorage.setItem('miniFinanceEntries',JSON.stringify(items))}
+function options(){ $('category').innerHTML=cats[type].map(c=>`<option>${c}</option>`).join('')}
+function openModal(){ editingId=null;$('modalTitle').textContent='Шинэ гүйлгээ';$('modal').classList.add('open');$('date').value=today();$('amount').value='';$('description').value='';options();$('amount').focus()}
+function editEntry(id){const x=items.find(v=>v.id===id);if(!x)return;editingId=id;type=x.type;document.querySelectorAll('.typebtn').forEach(b=>b.classList.toggle('active',b.dataset.type===type));options();$('modalTitle').textContent='Гүйлгээ засах';$('amount').value=x.amount;$('description').value=x.description;$('category').value=x.category;$('date').value=x.date;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+document.querySelectorAll('.typebtn').forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll('.typebtn').forEach(x=>x.classList.toggle('active',x===b));options()});
+$('addTop').onclick=openModal;$('cancel').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+$('entryForm').onsubmit=e=>{e.preventDefault();const amount=Number($('amount').value);if(!amount||amount<1)return;const entry={id:editingId||Date.now().toString(),type,amount,description:$('description').value.trim(),category:$('category').value,date:$('date').value};if(editingId){items=items.map(x=>x.id===editingId?entry:x)}else{items.unshift(entry)}save();closeModal();render()};
+function render(){
+ const inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),exp=items.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ $('incomeTotal').textContent=fmt(inc);$('expenseTotal').textContent=fmt(exp);$('balanceTotal').textContent=fmt(inc-exp);$('balanceTotal').className='amount '+(inc-exp>=0?'green':'red');$('donutTotal').textContent=fmt(exp);
+ renderChart();renderCats();renderRows();
+}
+function renderChart(){
+ const svg=$('flowChart'),now=new Date(),months=[];
+ for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:d.toLocaleDateString('mn-MN',{month:'short'})})}
+ let vals=months.map(m=>({label:m.label,inc:0,exp:0}));items.forEach(x=>{let k=x.date.slice(0,7),v=vals.find((z,i)=>months[i].key===k);if(v)v[x.type==='income'?'inc':'exp']+=x.amount});
+ let max=Math.max(1,...vals.flatMap(v=>[v.inc,v.exp]))*1.15,base=184,top=15,h=base-top,parts=[];
+ for(let j=0;j<4;j++){let y=top+j*h/3;parts.push(`<line x1="35" y1="${y}" x2="625" y2="${y}" stroke="#29364a" stroke-dasharray="3 5"/>`)}
+ vals.forEach((v,i)=>{let x=75+i*98,w=23,hi=v.inc/max*h,he=v.exp/max*h;parts.push(`<rect x="${x}" y="${base-hi}" width="${w}" height="${hi}" rx="5" fill="#43d6a0"/><rect x="${x+27}" y="${base-he}" width="${w}" height="${he}" rx="5" fill="#ff7185"/><text x="${x+25}" y="211" fill="#91a0b5" font-size="11" text-anchor="middle">${v.label}</text>`)});
+ svg.innerHTML=parts.join('');
+}
+function renderCats(){
+ let sums={};items.filter(x=>x.type==='expense').forEach(x=>sums[x.category]=(sums[x.category]||0)+x.amount);
+ let arr=Object.entries(sums).sort((a,b)=>b[1]-a[1]).slice(0,5),total=arr.reduce((s,x)=>s+x[1],0);
+ if(!total){$('categories').innerHTML='<div class="sub">Одоогоор зарлага бүртгээгүй байна.</div>';$('donut').style.background='#263348';return}
+ let angle=0,stops=arr.map(([k,v],i)=>{let start=angle;angle+=v/total*100;return `${palette[i]} ${start}% ${angle}%`}).join(',');
+ $('donut').style.background=`conic-gradient(${stops})`;
+ $('categories').innerHTML=arr.map(([k,v],i)=>`<div class="catrow"><span><i class="dot" style="background:${palette[i]}"></i>${k}</span><b>${Math.round(v/total*100)}%</b></div>`).join('');
+}
+function renderRows(){
+ const filter=$('filter').value,mf=$('monthFilter').value,tbody=$('transactions');
+ const months=[...new Set(items.map(x=>x.date.slice(0,7)))].sort().reverse();$('monthFilter').innerHTML='<option value="all">Бүх хугацаа</option>'+months.map(m=>`<option value="${m}">${m}</option>`).join('');$('monthFilter').value=mf;
+ let rows=items.filter(x=>(filter==='all'||x.type===filter)&&(mf==='all'||x.date.startsWith(mf)));
+ tbody.innerHTML=rows.length?rows.map(x=>`<tr><td><b>${escapeHtml(x.description)}</b></td><td><span class="tag">${escapeHtml(x.category)}</span></td><td class="mobilehide">${x.date}</td><td class="${x.type==='income'?'green':'red'}" style="font-weight:700;white-space:nowrap">${x.type==='income'?'+':'−'}${fmt(x.amount)}</td><td style="white-space:nowrap"><button class="delete" title="Засах" data-edit="${x.id}">✎</button><button class="delete" title="Устгах" data-del="${x.id}">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Одоогоор гүйлгээ алга. “Бүртгэл нэмэх” дээр дарж эхлээрэй.</td></tr>';
+ tbody.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editEntry(b.dataset.edit));tbody.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Энэ гүйлгээг устгах уу?')){items=items.filter(x=>x.id!==b.dataset.del);save();render()}});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMonthReport(){
+ const all=[...new Set([today().slice(0,7),...items.map(x=>x.date.slice(0,7))])].sort().reverse(),sel=$('reportMonth'),old=sel.value;
+ sel.innerHTML=all.map(m=>`<option value="${m}">${m}</option>`).join('');if(all.includes(old))sel.value=old;
+ const m=sel.value||today().slice(0,7),list=items.filter(x=>x.date.startsWith(m)),a=list.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),b=list.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ $('monthIncome').textContent=fmt(a);$('monthExpense').textContent=fmt(b);$('monthNet').textContent='Сарын цэвэр үлдэгдэл: '+fmt(a-b);$('monthNet').className='sub '+(a-b>=0?'green':'red');
+}
+function loadGoal(){let g={};try{g=JSON.parse(localStorage.getItem('miniFinanceGoal')||'{}')}catch(e){};$('goalName').value=g.name||'';$('goalAmount').value=g.amount||'';$('goalSaved').value=g.saved||'';showGoal()}
+function showGoal(){let a=Number($('goalAmount').value)||0,s=Number($('goalSaved').value)||0,p=a?Math.min(100,s/a*100):0;$('goalBar').style.width=p+'%';$('goalProgress').textContent=a?`${fmt(s)} / ${fmt(a)} · ${p.toFixed(1)}%`:'Зорилгоо тохируулаарай.'}
+$('saveGoal').onclick=()=>{localStorage.setItem('miniFinanceGoal',JSON.stringify({name:$('goalName').value,amount:Number($('goalAmount').value)||0,saved:Number($('goalSaved').value)||0}));showGoal()};
+['goalAmount','goalSaved'].forEach(id=>$(id).oninput=showGoal);
+$('reportMonth').onchange=renderMonthReport;
+$('exportCsv').onclick=()=>{const rows=[['Огноо','Төрөл','Тайлбар','Ангилал','Дүн'],...items.map(x=>[x.date,x.type==='income'?'Орлого':'Зарлага',x.description,x.category,x.amount])];const csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='minii-sankhuu.csv';a.click();URL.revokeObjectURL(a.href)};
+$('backup').onclick=()=>{const data={version:1,items,goal:JSON.parse(localStorage.getItem('miniFinanceGoal')||'{}')};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='minii-sankhuu-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.items))throw Error();if(confirm('Одоогийн бүртгэлийг нөөц файлын мэдээллээр солих уу?')){items=d.items;save();if(d.goal)localStorage.setItem('miniFinanceGoal',JSON.stringify(d.goal));render();loadGoal();alert('Нөөц амжилттай сэргээгдлээ.')}}catch(err){alert('Нөөц файл буруу байна.')}e.target.value=''};
+const oldRender=render;render=function(){oldRender();renderMonthReport()};
+$('filter').onchange=renderRows;$('monthFilter').onchange=renderRows;loadGoal();render();
+</script>
+</body></html>
